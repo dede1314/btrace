@@ -29,14 +29,15 @@ import java.util.List;
 public abstract class AbstractTraceGenerator {
 
     public void generate() throws IOException {
-        List<Frame> appTraceFrames = getAppTraceFrames();
-        merge(appTraceFrames, AppTraceProcessor.getATrace());
+        List<Frame> appTraceFrames = getAppTraceFrames("main");
+        List<Frame> supportTraceFrames = getAppTraceFrames("support");
+        merge(appTraceFrames, supportTraceFrames,AppTraceProcessor.getATrace());
     }
 
-    protected abstract void merge(List<Frame> appTraceFrames, List<ATrace> aTrace) throws IOException;
+    protected abstract void merge(List<Frame> appTraceFrames,List<Frame> supportTraceFrames, List<ATrace> aTrace) throws IOException;
 
-    protected final List<Frame> getAppTraceFrames() throws IOException {
-        return AppTraceProcessor.getBinaryTrace(getSystemFTraceTime());
+    protected final List<Frame> getAppTraceFrames(String processName) throws IOException {
+        return AppTraceProcessor.getBinaryTrace(getSystemFTraceTime(),processName);
     }
 
     protected abstract long getSystemFTraceTime();

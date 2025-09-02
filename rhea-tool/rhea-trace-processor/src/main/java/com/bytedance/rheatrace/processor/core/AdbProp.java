@@ -24,6 +24,7 @@ public class AdbProp {
         Adb.callSafe("shell", "setprop", "persist.traced.enable", "1");
         Arguments arg = Arguments.get();
         Adb.call("shell", "setprop", "debug.rhea.httpServerPort", String.valueOf(arg.port));
+        Adb.call("shell", "setprop", "debug.rhea.secondProcessName", arg.secondProcessName);
         Adb.call("shell", "setprop", "debug.rhea.startWhenAppLaunch", "1");
         Adb.call("shell", "setprop", "debug.rhea.mainThreadOnly", arg.mainThreadOnly ? "1" : "0");
         Adb.call("shell", "setprop", "debug.rhea.methodIdMaxSize", String.valueOf(arg.maxAppTraceBufferSize));

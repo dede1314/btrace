@@ -64,6 +64,16 @@ public class Workspace {
         return new File(root(), "systemTrace.trace");
     }
 
+    public static File appSuportBinaryTrace() {
+        return new File(root(), "support_appTrace.bin");
+    }
+    public static File getBinaryTrace(String processName) {
+        if(processName.contains(Arguments.get().secondProcessName)){
+            return appSuportBinaryTrace();
+        }else {
+            return appBinaryTrace();
+        }
+    }
     public static File appBinaryTrace() {
         return new File(root(), "appTrace.bin");
     }

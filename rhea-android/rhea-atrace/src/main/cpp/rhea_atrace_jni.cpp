@@ -124,6 +124,12 @@ static jint JNI_getHttpServerPort(JNIEnv *env, jobject thiz) {
     return (jint) strtol(value, nullptr, 10);
 }
 
+static jstring JNI_getSecondProcessName(JNIEnv *env, jobject thiz) {
+     char value[PROP_VALUE_MAX] = {0};
+    __system_property_get("debug.rhea.secondProcessName", value);
+    return  env->NewStringUTF(value);
+}
+
 static jobjectArray JNI_getBinderInterfaceTokens(JNIEnv *env, jobject thiz) {
     auto names = all_interface_token_names();
     jobjectArray array = env->NewObjectArray((jsize) names.size(),
@@ -162,6 +168,8 @@ static JNINativeMethod methods[] = {
         {"nativeRenderCategoryEnabled",    "()Z",                   (void *) JNI_isRenderCategoryEnabled},
         {"nativeGetHttpServerPort",        "()I",                   (void *) JNI_getHttpServerPort},
         {"nativeGetArch",                  "()I",                   (void *) JNI_getArch},
+        {"nativeGetSecondProcessName",     "()Ljava/lang/String;",  (void *) JNI_getSecondProcessName},
+
 };
 
 static void RenderUtils_attachViewInfo(JNIEnv* env, jclass utils, jlong nativeRenderNode, jstring viewNameString, jstring xmlNameString, jint viewId) {

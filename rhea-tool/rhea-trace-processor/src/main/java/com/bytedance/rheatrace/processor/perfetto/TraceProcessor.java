@@ -58,8 +58,8 @@ public class TraceProcessor extends AbstractTraceGenerator {
     }
 
     @Override
-    protected void merge(List<Frame> binaryFrame, List<ATrace> aTrace) throws IOException {
-        TraceAssembler.assemble(systemTrace, binaryFrame, aTrace);
+    protected void merge(List<Frame> binaryFrame,List<Frame> supportBinaryFrame, List<ATrace> aTrace) throws IOException {
+        TraceAssembler.assemble(systemTrace, binaryFrame,supportBinaryFrame, aTrace);
         File output = Workspace.output();
         try (FileOutputStream out = new FileOutputStream(output)) {
             Log.red("writing trace:" + output);

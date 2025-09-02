@@ -108,6 +108,9 @@ public class Main {
             Adb.Http.download("trace", Workspace.appBinaryTrace());
             Adb.Http.download("rhea-atrace.gz", Workspace.appAtrace());
             Adb.Http.download("binder.txt", Workspace.binderInfo());
+            if(arg.secondProcessName != null){
+                Adb.Http.download("support_trace", Workspace.appSuportBinaryTrace());
+            }
             sysCapture.process();
             success = true;
         } catch (Throwable e) {

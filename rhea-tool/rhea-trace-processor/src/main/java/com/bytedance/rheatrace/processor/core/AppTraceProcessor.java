@@ -46,8 +46,8 @@ public class AppTraceProcessor {
     public static boolean sMainThreadOnly;
     private static long sAppSystemTimeDiff;
 
-    public static List<Frame> getBinaryTrace(long systemFtraceTime) throws IOException {
-        List<Frame> result = processBinary(systemFtraceTime);
+    public static List<Frame> getBinaryTrace(long systemFtraceTime,String processName) throws IOException {
+        List<Frame> result = processBinary(systemFtraceTime,processName);
         if (result.isEmpty()) {
             throw new TraceError("apptrace is empty", "your app may not trace with any stub. please have a check.");
         }
@@ -140,11 +140,10 @@ public class AppTraceProcessor {
         return list;
     }
 
-    @SuppressWarnings("SdCardPath")
-    private static List<Frame> processBinary(long systemFtraceTime) throws IOException {
+    private static List<Frame> processBinary(long systemFtraceTime,String processName) throws IOException {
         Map<Integer, String> mapping = Mapping.get();
         List<Frame> result = new ArrayList<>();
-        File bin = Workspace.appBinaryTrace();
+        File bin = Workspace.getBinaryTrace(processName);
         byte[] bytes = FileUtils.readFileToByteArray(bin);
         ByteBuffer buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);
         long version = buffer.getInt();// version

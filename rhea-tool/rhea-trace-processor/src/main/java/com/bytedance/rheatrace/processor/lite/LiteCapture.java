@@ -70,7 +70,7 @@ public class LiteCapture implements SystemLevelCapture {
     @Override
     public void process() throws IOException {
         Trace trace = new Trace();
-        List<Frame> frames = AppTraceProcessor.getBinaryTrace(0);
+        List<Frame> frames = AppTraceProcessor.getBinaryTrace(0,"");
         List<ATrace> aTraceList = AppTraceProcessor.getATrace();
         HashSet<Integer> tids = new HashSet<>();
         for (Frame frame : frames) {

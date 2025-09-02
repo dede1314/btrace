@@ -43,6 +43,7 @@ public class Arguments {
     }
 
     public final TcpPort port;
+    public final String secondProcessName;
     public final List<String> categories;
     public final String appName;
     public final int timeInSeconds;
@@ -88,6 +89,7 @@ public class Arguments {
         outputPath = Parser.outputPath;
         categories = Collections.unmodifiableList(Parser.categories);
         port = Parser.port;
+        secondProcessName = Parser.secondProcessName;
         deeplink = Parser.deeplink;
     }
 
@@ -101,6 +103,8 @@ public class Arguments {
         private static boolean mainThreadOnly;
         private static boolean fullClassName;
         private static String outputPath;
+        private static String secondProcessName;
+
         private static String mappingPath;
         private static String deeplink;
 
@@ -181,6 +185,10 @@ public class Arguments {
                         ensureKeyWithValue(args, i);
                         mappingPath = args[i++];
                         break;
+                    case "-secondProcessName":
+                        ensureKeyWithValue(args, i);
+                        secondProcessName = args[i++];
+                        break;
                     case "-mode":
                         ensureKeyWithValue(args, i);
                         mode = args[i++];
@@ -223,7 +231,7 @@ public class Arguments {
             }
             List<String> result = new ArrayList<>();
             i = 0;
-            List<String> oneValueArgNames = Arrays.asList("-m", "-mode", "-maxAppTraceBufferSize", "-port", "-threshold", "-deeplink");
+            List<String> oneValueArgNames = Arrays.asList("-m", "-mode", "-maxAppTraceBufferSize", "-port",'-secondProcessName', "-threshold", "-deeplink");
             List<String> noneValueArgNames = Arrays.asList("-mainThreadOnly", "-fullClassName", "-debug", "-r");
             while (i < args.length) {
                 String cur = args[i++].trim();

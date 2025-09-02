@@ -56,6 +56,9 @@ public class RheaATrace {
         return nativeStartWhenAppLaunch();
     }
 
+    public static String getSecondProcessName() {
+        return getSecondProcessName();
+    }
     public static boolean isMainThreadOnly() {
         return nativeMainThreadOnly();
     }
@@ -64,7 +67,7 @@ public class RheaATrace {
         return nativeGetHttpServerPort();
     }
     @MainThread
-    public static boolean start(Context context, File externalDir) {
+    public static boolean start(Context context, File externalDir,String processName) {
         externalDirectory = externalDir;
         if (started) {
             Log.d(TAG, "rhea atrace has been started!");
@@ -79,11 +82,25 @@ public class RheaATrace {
                 return false;
             }
         }
-        BinaryTrace.init(new File(externalDir, "rhea-atrace.bin"));
-        BlockTrace.init();
-        int resultCode = nativeStart(externalDir.getAbsolutePath());
+
+        String child = "rhea-atrace.bin";
+        if(getSecondProcessName().equals(processName)){
+            child = "support-rhea-atrace.bin";
+        }
+
+
+        BinaryTrace.init(new File(externalDir, child));
+        boolean isMainProcess = context.getPackageName().equals(processName);
+        int resultCode = 0;
+        if(isMainProcess){
+            BlockTrace.init();
+            resultCode = nativeStart(externalDir.getAbsolutePath());
+            if (nativeRenderCategoryEnabled()) {
+                RenderTracer.onTraceStart();
+            }
+        }
         if (resultCode != 1) {
-            Log.d(TAG, "failed to start rhea-trace, errno: " + resultCode);
+            Log.d(TAG, "failed to start rhea-trace, errno: " + resultCode+" processName "+processName);
             return false;
         }
         if (nativeRenderCategoryEnabled()) {
@@ -216,6 +233,7 @@ public class RheaATrace {
 
     private static native boolean nativeStartWhenAppLaunch();
 
+    private static native boolean getSecondProcessName();
     public static native boolean nativeMainThreadOnly();
 
     public static native boolean nativeRenderCategoryEnabled();

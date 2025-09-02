@@ -43,6 +43,8 @@ public class HttpServer {
     private static final String MINE_BIN = "application/octet-stream";
     private static final String ASSETS_MAPPING = "methodMapping.txt";
     private static final String BINARY_FILE = "rhea-atrace.bin";
+    private static final String SUPPORT_BINARY_FILE = "support-rhea-atrace.bin";
+
 
     public static void start(Context context, File hostDir) {
         if (server != null && server.isAlive()) {
@@ -72,6 +74,7 @@ public class HttpServer {
         public Response serve(IHTTPSession session) {
             try {
                 String name = session.getParms().get("name");
+                Log.i("RheaServer", "download file  name"+name +" hostDir "+hostDir);
                 if (name == null) {
                     return newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "not found");
                 }
@@ -90,6 +93,8 @@ public class HttpServer {
                         return newChunkedResponse(Response.Status.OK, MIME_PLAINTEXT, context.getAssets().open(ASSETS_MAPPING));
                     case "trace":
                         return newFixedLengthResponse(Response.Status.OK, MINE_BIN, new FileInputStream(new File(hostDir, BINARY_FILE)), BinaryTrace.currentBufferUsage());
+                    case "support_trace":
+                        return newFixedLengthResponse(Response.Status.OK, MINE_BIN, new FileInputStream(new File(hostDir, SUPPORT_BINARY_FILE)), BinaryTrace.currentBufferUsage());
                     default:
                         return newChunkedResponse(Response.Status.OK, MINE_BIN, new FileInputStream(new File(hostDir, name)));
                 }

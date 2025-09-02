@@ -122,3 +122,9 @@ RheaTrace 2.0 在错误提示上也做了大量的优化，使用中遇到问题
 ## 许可证
 
 [Apache License](./LICENSE)
+
+
+rheatrace多进程支持
+1 重新打包rhea-trace-processor
+2 多进程抓取脚本
+java -jar rhea-trace-processor.jar -a XXX -debug -m ../../../build/outputs/rhea/release/methodMapping.txt -secondProcessName secondProcessName_XXXX  -t 5 rhea.all

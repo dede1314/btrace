@@ -38,8 +38,12 @@ class TraceSwitch {
 
     @MainThread
     static void init(Context context) {
-        boolean isMainProcess = context.getPackageName().equals(ProcessUtil.getProcessName(context));
-        if (!isMainProcess) {
+        String processName = ProcessUtil.getProcessName(context);
+        boolean isMainProcess = context.getPackageName().equals(processName);
+//        if (!isMainProcess) {
+//            return;
+//        }
+        if(!isMainProcess && !RheaATrace.getSecondProcessName().equals(processName)){
             return;
         }
         RheaTrace.isMainProcess = true;
@@ -48,6 +52,20 @@ class TraceSwitch {
         if (RheaATrace.isStartWhenAppLaunch()) {
             Log.d(TAG, "start tracing when launch app.");
             start(context);
+        }else {
+            IntentFilter intentFilter = new IntentFilter();
+
+            intentFilter.addAction(TraceReceiver.ACTION_RHEA_TRACE_SWITCH_START);
+            intentFilter.addAction(TraceReceiver.ACTION_RHEA_TRACE_SWITCH_STOP);
+            Log.d(TAG, "start tracing when launch app.processName "+processName);
+            //创建接收者
+            TraceReceiver traceReceiver = new TraceReceiver();
+
+            //动态注册广播
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.registerReceiver(traceReceiver, intentFilter);
+            }
+
         }
     }
 
@@ -57,12 +75,17 @@ class TraceSwitch {
             Log.d(TAG, "RheaTrace has been started, just ignore!");
         } else {
             File rheaTraceDir = getRheaTraceDir(context);
-            HttpServer.start(context, rheaTraceDir);
-            boolean result = RheaATrace.start(context, rheaTraceDir);
+            String processName = ProcessUtil.getProcessName(context);
+            boolean isMainProcess = context.getPackageName().equals(processName);
+            if (isMainProcess){
+                HttpServer.start(context, rheaTraceDir);
+            }
+            boolean result = RheaATrace.start(context, rheaTraceDir,processName);
+            Log.d(TAG, "RheaTrace has been started, just ignore! processName "+processName+" result "+result+" isMainProcess "+isMainProcess);
             if (result) {
                 started = true;
             } else {
-                Toast.makeText(context, "unfortunately, start trace failed!", Toast.LENGTH_LONG).show();
+                Toast.makeText(context, "unfortunately, start trace failed! "+isMainProcess, Toast.LENGTH_LONG).show();
             }
         }
     }

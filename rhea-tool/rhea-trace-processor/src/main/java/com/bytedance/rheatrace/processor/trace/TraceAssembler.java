@@ -24,8 +24,9 @@ import perfetto.protos.TracePacketOuterClass;
 public class TraceAssembler {
     private static final int FTRACE_PER_PACKET = 4096;
 
-    public static void assemble(TraceOuterClass.Trace.Builder target, List<Frame> frames, List<ATrace> atrace) {
+    public static void assemble(TraceOuterClass.Trace.Builder target, List<Frame> frames,List<Frame> supportFrames, List<ATrace> atrace) {
         assemble(target, frames);
+        assemble(target, supportFrames);
         assemble(target, atrace);
     }
 
